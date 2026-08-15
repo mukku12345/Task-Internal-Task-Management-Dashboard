@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------
+   Design tokens
+   Paper-neutral surface, ink text, one signal-blue accent for
+   actions/focus. Status color is a functional semaphore (it encodes
+   the task.status field, not decoration). Priority is communicated
+   separately via tick marks, not color, to avoid overloading hue.
+
+   These stay as plain CSS custom properties (rather than moving into
+   tailwind.config.js directly) because dark mode works by re-pointing
+   them under :root[data-theme='dark'] below — every Tailwind color
+   utility (bg-surface, text-ink, ...) is wired to one of these in
+   tailwind.config.js, so the whole app re-themes with no dark:
+   variants needed anywhere in a component.
+----------------------------------------------------------------- */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --surface-sunken: #f0f0ed;
+  --ink: #14171a;
+  --ink-soft: #565c63;
+  --ink-faint: #8a8f98;
+  --border: #e4e4e0;
+  --border-strong: #cfcfc9;
+
+  --accent: #2951ff;
+  --accent-ink: #ffffff;
+  --accent-soft: #ebefff;
+
+  --danger: #e0393e;
+  --danger-soft: #fceaea;
+  --success: #1faa59;
+  --success-soft: #e8f7ee;
+
+  --status-pending: #8a8f98;
+  --status-in_progress: #2951ff;
+  --status-completed: #1faa59;
+  --status-blocked: #e0393e;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 2px rgba(20, 23, 26, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 23, 26, 0.1);
+
+  /* Overlay scrims — modal backdrop and the mobile sidebar-drawer
+     backdrop use slightly different alpha values, and the sidebar one
+     also changes color in dark mode (see override below). */
+  --scrim: rgba(20, 23, 26, 0.4);
+  --backdrop: rgba(20, 23, 26, 0.45);
+}
+
+/* ---------------------------------------------------------------
+   Dark theme
+   Overrides the same token set above (applied when
+   <html data-theme="dark">, see ThemeContext). Every color utility in
+   the app is built on these variables via tailwind.config.js, so this
+   block is the entire dark-mode implementation — no dark: variants
+   needed anywhere else.
+----------------------------------------------------------------- */
+:root[data-theme='dark'] {
+  --bg: #14161a;
+  --surface: #1c1f24;
+  --surface-sunken: #23262c;
+  --ink: #eef0f2;
+  --ink-soft: #b3b8c0;
+  --ink-faint: #7c828c;
+  --border: #2c3036;
+  --border-strong: #3a3e46;
+
+  --accent: #6c8bff;
+  --accent-ink: #0b0e14;
+  --accent-soft: #1f2740;
+
+  --danger: #ff6b70;
+  --danger-soft: #3a1f21;
+  --success: #3fce80;
+  --success-soft: #1a2e22;
+
+  --status-pending: #9096a1;
+  --status-in_progress: #6c8bff;
+  --status-completed: #3fce80;
+  --status-blocked: #ff6b70;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+  --backdrop: rgba(0, 0, 0, 0.6);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-bg text-ink font-body antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
